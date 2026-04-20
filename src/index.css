@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Dark navy base */
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 44% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 44% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Electric blue primary */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 5%;
+
+    --secondary: 222 40% 15%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 222 40% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 35% 18%;
+    --input: 222 35% 16%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Custom nitro tokens */
+    --navy-900: 222 47% 5%;
+    --navy-800: 222 47% 7%;
+    --navy-700: 222 44% 10%;
+    --navy-600: 222 40% 14%;
+    --navy-500: 222 35% 18%;
+    --navy-400: 220 25% 28%;
+
+    --electric-blue: 217 91% 60%;
+    --electric-blue-dim: 217 70% 45%;
+    --electric-glow: 217 100% 70%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 144 100% 96%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 40 100% 96%;
+    --info: 199 89% 48%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 80%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 222 44% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 35% 14%;
+    --sidebar-ring: 217 91% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(199 89% 48%));
+    --gradient-card: linear-gradient(145deg, hsl(222 44% 11%), hsl(222 40% 9%));
+    --shadow-glow: 0 0 20px hsl(217 91% 60% / 0.25);
+    --shadow-card: 0 4px 24px hsl(222 47% 4% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  code, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--navy-800));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--navy-500));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--electric-blue-dim));
+  }
+}
+
+@layer components {
+  .nitro-card {
+    @apply rounded-lg border border-border bg-card shadow-lg;
+    box-shadow: var(--shadow-card);
+  }
+
+  .nitro-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-card {
+    @apply nitro-card p-5 flex flex-col gap-2;
+  }
+
+  .section-header {
+    @apply text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors;
+    @apply text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground;
+  }
+
+  .nav-item.active {
+    @apply bg-sidebar-accent text-primary;
+  }
+
+  .badge-status-open {
+    @apply text-xs px-2 py-0.5 rounded-full font-medium;
+    background: hsl(142 71% 45% / 0.15);
+    color: hsl(142 71% 55%);
+    border: 1px solid hsl(142 71% 45% / 0.3);
+  }
+
+  .badge-status-closed {
+    @apply text-xs px-2 py-0.5 rounded-full font-medium;
+    background: hsl(215 20% 55% / 0.15);
+    color: hsl(215 20% 65%);
+    border: 1px solid hsl(215 20% 55% / 0.3);
+  }
+
+  .kpi-slider-track {
+    @apply relative h-2 rounded-full overflow-hidden;
+    background: hsl(var(--navy-500));
+  }
+
+  .table-row-hover {
+    @apply hover:bg-muted/50 transition-colors;
+  }
+}
